@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #5a1515 0%, #3d152a 50%, #561f2a 100%);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+    }
+    header, main, footer {
+      padding: 1.5rem;
+    }
+    nav {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 0.5rem;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    nav a:hover {
+      background: rgba(255,255,255,0.1);
+      color: #e0e7ff;
+    }
+    h1, h2 {
+      margin: 0 0 1rem;
+    }
+    .video-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+    .video-wrapper video,
+    .video-wrapper iframe {
+      width: 100%;
+      max-width: 480px; /* make the player smaller */
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <button id="lang-toggle" class="flag-button" type="button" aria-label="Translate to Portuguese">🇧🇷</button>
+      <nav>
+        <a id="nav-home" href="index.html">Home</a>
+        <a id="nav-projects" href="projects.html">Projects</a>
+        <a id="nav-contact" href="contact.html">Contact</a>
+      </nav>
+    </div>
+    <h1 id="main-title">My Projects</h1>
+  </header>
+  <main>
+    <section>
+      <h2 id="project-title">1. Obsolete footage of 2d TCD</h2>
+      <p id="project-disclaimer">Keep in mind that these assets, even though they were made for my game, they were not made by me.</p>
+      <div class="video-wrapper">
+        <video controls>
+          <source src="assets/tcd1.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </section>
+    <section>
+      <h2 id="soundtrack-title">2. TCD Soundtrack</h2>
+      <p id="soundtrack-desc">these are, respectively, my most recent work and a few more of past works</p>
+      <div class="video-wrapper">
+        <iframe width="100%" max-width="560" height="315" src="https://www.youtube.com/embed/CKqVzpW-MOM" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="video-wrapper">
+        <iframe width="100%" max-width="560" height="315" src="https://www.youtube.com/embed/ZgfCOAjCJ-8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="video-wrapper">
+        <iframe width="100%" max-width="560" height="315" src="https://www.youtube.com/embed/T__uQrlM3ME" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="video-wrapper">
+        <iframe width="100%" max-width="560" height="315" src="https://www.youtube.com/embed/jkf34nV5r7Y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+      <div class="video-wrapper">
+        <iframe width="100%" max-width="560" height="315" src="https://www.youtube.com/embed/5BiS69-R228" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </section>
+  </main>
+  <script>
+    const translations = {
+      en: {
+        title: 'Portfolio',
+        buttonLabel: '🇧🇷',
+        buttonAria: 'Translate to Portuguese',
+        navHome: 'Home',
+        navProjects: 'Projects',
+        navContact: 'Contact',
+        mainTitle: 'My Projects',
+        projectTitle: '1. Obsolete footage of 2d TCD',
+        projectDisclaimer: 'Keep in mind that these assets, even though they were made for my game, they were not made by me.',
+        soundtrackTitle: '2. TCD Soundtrack',
+        soundtrackDesc: 'These are, respectively, my most recent work and a few more of past works.'
+      },
+      pt: {
+        title: 'Portfólio',
+        buttonLabel: '🇺🇸',
+        buttonAria: 'Translate to English',
+        navHome: 'Início',
+        navProjects: 'Projetos',
+        navContact: 'Contato',
+        mainTitle: 'Meus Projetos',
+        projectTitle: '1. Filmagem obsoleta de 2d TCD',
+        projectDisclaimer: 'Lembre-se de que esses ativos, embora tenham sido feitos para o meu jogo, não foram feitos por mim.',
+        soundtrackTitle: '2. Trilha sonora do TCD',
+        soundtrackDesc: 'Estes são, respectivamente, meu trabalho mais recente e mais alguns trabalhos passados.'
+      }
+    };
+
+    let currentLang = 'en';
+
+    const elements = {
+      button: document.getElementById('lang-toggle'),
+      navHome: document.getElementById('nav-home'),
+      navProjects: document.getElementById('nav-projects'),
+      navContact: document.getElementById('nav-contact'),
+      mainTitle: document.getElementById('main-title'),
+      projectTitle: document.getElementById('project-title'),
+      projectDisclaimer: document.getElementById('project-disclaimer'),
+      soundtrackTitle: document.getElementById('soundtrack-title'),
+      soundtrackDesc: document.getElementById('soundtrack-desc')
+    };
+
+    function updateLanguage(lang) {
+      const data = translations[lang];
+      document.title = data.title;
+      elements.button.textContent = data.buttonLabel;
+      elements.button.setAttribute('aria-label', data.buttonAria);
+      elements.navHome.textContent = data.navHome;
+      elements.navProjects.textContent = data.navProjects;
+      elements.navContact.textContent = data.navContact;
+      elements.mainTitle.textContent = data.mainTitle;
+      elements.projectTitle.textContent = data.projectTitle;
+      elements.projectDisclaimer.textContent = data.projectDisclaimer;
+      elements.soundtrackTitle.textContent = data.soundtrackTitle;
+      elements.soundtrackDesc.textContent = data.soundtrackDesc;
+      currentLang = lang;
+    }
+
+    elements.button.addEventListener('click', () => {
+      updateLanguage(currentLang === 'en' ? 'pt' : 'en');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #5a1515 0%, #3d152a 50%, #561f2a 100%);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+    }
+    header, main, footer {
+      padding: 1.5rem;
+    }
+    nav {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 0.5rem;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    nav a:hover {
+      background: rgba(255,255,255,0.1);
+      color: #e0e7ff;
+    }
+    h1, h2 {
+      margin: 0 0 1rem;
+    }
+    .video-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-top: 0.5rem;
+    }
+    .video-wrapper video,
+    .video-wrapper iframe {
+      width: 100%;
+      max-width: 480px; /* make the player smaller */
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <button id="lang-toggle" class="flag-button" type="button" aria-label="Translate to Portuguese">🇧🇷</button>
+      <nav>
+        <a id="nav-home" href="index.html">Home</a>
+        <a id="nav-projects" href="projects.html">Projects</a>
+        <a id="nav-contact" href="contact.html">Contact</a>
+      </nav>
+    </div>
+    <h1 id="main-title">Want to contact me?</h1>
+  </header>
+  <main>
+    <section>
+      <ul>
+        <li>Discord: @fogorredo</li>
+        <li>E-mail: thechosenduckcontact@gmail.com</li>
+      </ul>
+      <p><em>* Discord is preferred</em></p>
+    </section>
+  </main>
+  <script>
+    const translations = {
+      en: {
+        title: 'Portfolio',
+        buttonLabel: '🇧🇷',
+        buttonAria: 'Translate to Portuguese',
+        navHome: 'Home',
+        navProjects: 'Projects',
+        navContact: 'Contact',
+        mainTitle: 'Want to contact me?'
+      },
+      pt: {
+        title: 'Portfólio',
+        buttonLabel: '🇺🇸',
+        buttonAria: 'Translate to English',
+        navHome: 'Início',
+        navProjects: 'Projetos',
+        navContact: 'Contato',
+        mainTitle: 'Quer me contatar?'
+      }
+    };
+
+    let currentLang = 'en';
+
+    const elements = {
+      button: document.getElementById('lang-toggle'),
+      navHome: document.getElementById('nav-home'),
+      navProjects: document.getElementById('nav-projects'),
+      navContact: document.getElementById('nav-contact'),
+      mainTitle: document.getElementById('main-title')
+    };
+
+    function updateLanguage(lang) {
+      const data = translations[lang];
+      document.title = data.title;
+      elements.button.textContent = data.buttonLabel;
+      elements.button.setAttribute('aria-label', data.buttonAria);
+      elements.navHome.textContent = data.navHome;
+      elements.navProjects.textContent = data.navProjects;
+      elements.navContact.textContent = data.navContact;
+      elements.mainTitle.textContent = data.mainTitle;
+      currentLang = lang;
+    }
+
+    elements.button.addEventListener('click', () => {
+      updateLanguage(currentLang === 'en' ? 'pt' : 'en');
+    });
+  </script>
+</body>
+</html>

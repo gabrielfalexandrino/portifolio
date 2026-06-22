@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #5a1515 0%, #3d152a 50%, #561f2a 100%);
+      color: #ffffff;
+      font-family: 'Montserrat', sans-serif;
+    }
+    header, main, footer {
+      padding: 1.5rem;
+    }
+    nav {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border: 1px solid rgba(255,255,255,0.5);
+      border-radius: 0.5rem;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    nav a:hover {
+      background: rgba(255,255,255,0.1);
+      color: #e0e7ff;
+    }
+    h1, h2 {
+      margin: 0 0 1rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <button id="lang-toggle" class="flag-button" type="button" aria-label="Translate to Portuguese">🇧🇷</button>
+      <nav>
+        <a id="nav-home" href="index.html">Home</a>
+        <a id="nav-projects" href="projects.html">Projects</a>
+        <a id="nav-contact" href="contact.html">Contact</a>
+      </nav>
+    </div>
+    <h1 id="main-title">Fogorredo's Portfolio</h1>
+    <img id="logo-image" src="assets/logo_godot.png" alt="Godot Logo" style="display:block; margin: 1rem auto 0; max-width: 240px;">
+  </header>
+  <main>
+    <section>
+      <h2 id="about-title">About</h2>
+      <p id="about-text">Hello! I'm Gabriel Alexandrino, known as Fogorredo. I am a game developer with a passion for creating my own experiences. My specializations include programming (GDScript, Roblox Studio's Luau, and plenty of other languages such as Java), and Sound Designing (Focused on music). I also enjoy working on other stuff, which i do not consider as my primary focus.</p>
+      <h2 id="skills-title">Skills</h2>
+      <ul>
+        <li><p id="skill-programming">Programming: I started with Luau years ago (2022) and have since worked with other game engines. Such as Godot and Unity.</p></li>
+        <li><p id="skill-sound">Sound Designing: I, using the software FL Studio, focus on creating sound tracks for games. I also use plugins such as HAlion 7</p></li>
+      </ul>
+      <h2 id="navigation-note">CLICK ON OTHER SECTIONS ABOVE TO NAVIGATE!</h2>
+    </section>
+  </main>
+  <script>
+    const translations = {
+      en: {
+        title: 'Portfolio',
+        buttonLabel: '🇧🇷',
+        buttonAria: 'Translate to Portuguese',
+        navHome: 'Home',
+        navProjects: 'Projects',
+        navContact: 'Contact',
+        mainTitle: "Fogorredo's Portfolio",
+        aboutTitle: 'About',
+        aboutText: "Hello! I'm Gabriel Alexandrino, known as Fogorredo. I am a game developer with a passion for creating my own experiences. My specializations include programming (GDScript, Roblox Studio's Luau, and plenty of other languages such as Java), and Sound Designing (Focused on music). I also enjoy working on other stuff, which i do not consider as my primary focus.",
+        skillsTitle: 'Skills',
+        skillProgramming: 'Programming: I started with Luau years ago (2022) and have since worked with other game engines. Such as Godot and Unity.',
+        skillSound: 'Sound Designing: I, using the software FL Studio, focus on creating sound tracks for games. I also use plugins such as HAlion 7',
+        navNote: 'CLICK ON OTHER SECTIONS ABOVE TO NAVIGATE!'
+      },
+      pt: {
+        title: 'Portfólio',
+        buttonLabel: '🇺🇸',
+        buttonAria: 'Translate to English',
+        navHome: 'Início',
+        navProjects: 'Projetos',
+        navContact: 'Contato',
+        mainTitle: 'Portfólio do Fogorredo',
+        aboutTitle: 'Sobre',
+        aboutText: 'Olá! Eu sou Gabriel Alexandrino, conhecido como Fogorredo. Sou desenvolvedor de jogos com paixão por criar minhas próprias experiências. Minhas especializações incluem programação (GDScript, Luau do Roblox Studio e muitas outras linguagens como Java), e design de som (focado em música). Também gosto de trabalhar em outras coisas, que não considero meu foco principal.',
+        skillsTitle: 'Habilidades',
+        skillProgramming: 'Programação: comecei com Luau anos atrás (2022) e desde então trabalhei com outros motores de jogo, como Godot e Unity.',
+        skillSound: 'Design de som: usando o software FL Studio, foco em criar trilhas sonoras para jogos. Também uso plugins como Halion 7.',
+        navNote: 'CLIQUE NAS OUTRAS SEÇÕES ACIMA PARA NAVEGAR!'
+      }
+    };
+
+    let currentLang = 'en';
+
+    const elements = {
+      button: document.getElementById('lang-toggle'),
+      navHome: document.getElementById('nav-home'),
+      navProjects: document.getElementById('nav-projects'),
+      navContact: document.getElementById('nav-contact'),
+      mainTitle: document.getElementById('main-title'),
+      aboutTitle: document.getElementById('about-title'),
+      aboutText: document.getElementById('about-text'),
+      skillsTitle: document.getElementById('skills-title'),
+      skillProgramming: document.getElementById('skill-programming'),
+      skillSound: document.getElementById('skill-sound'),
+      navNote: document.getElementById('navigation-note')
+    };
+
+    function updateLanguage(lang) {
+      const data = translations[lang];
+      document.title = data.title;
+      elements.button.textContent = data.buttonLabel;
+      elements.button.setAttribute('aria-label', data.buttonAria);
+      elements.navHome.textContent = data.navHome;
+      elements.navProjects.textContent = data.navProjects;
+      elements.navContact.textContent = data.navContact;
+      elements.mainTitle.textContent = data.mainTitle;
+      elements.aboutTitle.textContent = data.aboutTitle;
+      elements.aboutText.textContent = data.aboutText;
+      elements.skillsTitle.textContent = data.skillsTitle;
+      elements.skillProgramming.textContent = data.skillProgramming;
+      elements.skillSound.textContent = data.skillSound;
+      elements.navNote.textContent = data.navNote;
+      currentLang = lang;
+    }
+
+    elements.button.addEventListener('click', () => {
+      updateLanguage(currentLang === 'en' ? 'pt' : 'en');
+    });
+  </script>
+</body>
+</html>
